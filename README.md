@@ -1,6 +1,8 @@
 # xj-scanner
 
-Read the engine computer of a 1991–95 Jeep from a laptop, and let an AI agent do the reading.
+Read the engine computer of a 1991–95 Jeep or a 2000 Toyota Echo (Echo support not yet tested on a car) from a laptop, and let an AI agent do the reading.
+
+**Toyota Echo (or another 1996+ OBD2 car):** plug a $15-30 ELM327 adapter (USB, Bluetooth or Wi-Fi) into the plug under the dash, then run `pc/echo_scan.py`. It checks whether the car would pass a plug-in smog test, reads codes, and logs live data for judging whether a repair or a performance change helped. See [docs/echo/](docs/echo/) and the section [2000 Toyota Echo](#2000-toyota-echo) below. The rest of this page up to that section is about the Jeep.
 
 Three wires go from the diagnostic plug under the hood to a $3 Arduino Nano. The Nano plugs into your laptop over USB. From there Claude Code, Codex or any coding agent can read fault codes and live engine data, log a drive, and run the computer's built-in tests.
 
@@ -52,6 +54,26 @@ Wiring, the breadboard layout and troubleshooting are in [docs/](docs/).
 | `tools/` | Small helpers: summarize a log, sweep every parameter, check the computer's part number |
 | `docs/` | The plug, the wiring, the protocol, every parameter and its scaling, troubleshooting |
 | `.claude/skills/` | Step-by-step playbooks an agent follows with you |
+
+## 2000 Toyota Echo
+
+Say **"Help me hook this up to my Echo"** to the agent, or by hand:
+
+```sh
+.venv/bin/python pc/echo_scan.py DEMO --seconds 5    # simulated Echo
+.venv/bin/python pc/echo_scan.py auto --smog         # key ON: light, codes, readiness monitors, verdict
+.venv/bin/python pc/echo_scan.py auto                # smog check, then log live data to pc/logs/
+.venv/bin/python tools/echo_summarize.py pc/logs/echo_XXXX.csv
+```
+
+| Doc | What |
+|---|---|
+| [docs/echo/hookup.md](docs/echo/hookup.md) | Which adapter, where the plug is, first reading, what to do when it won't connect |
+| [docs/echo/parameters.md](docs/echo/parameters.md) | Every value logged, its scaling, and how to read fuel trim and the O2 sensors |
+| [docs/echo/smog.md](docs/echo/smog.md) | What the plug-in smog test fails a car for, and how to get monitors ready |
+| [docs/echo/power-and-efficiency.md](docs/echo/power-and-efficiency.md) | Baseline, restore, then smog-legal changes one at a time, each judged by a log |
+
+**Status: not yet tested on a real Echo.** Everything here has only run against the simulator (`DEMO`), and nothing in `docs/echo/` has been measured on a car. The `[confirm: ...]` notes mark what to check. Wireless logging of every drive to a Grafana dashboard is planned in [issue #1](https://github.com/pablitoc/ty-scanner/issues/1).
 
 ## Credits and license
 
