@@ -55,6 +55,20 @@ python3 -m venv .venv && .venv/bin/pip install -r pc/requirements.txt
 
 ## The Echo
 
+**Status (2026-12-31): written, never run on the real car.** It has only run against `DEMO`. PR #2 (branch `echo-obd2`) waits until the person tests it; don't merge it or call it done before then. Wireless logging to Grafana is planned in issue #1.
+
+The person wants more mileage and some power from the car, without losing its reliability, and it must keep passing smog every two years. Read [docs/echo/power-and-efficiency.md](docs/echo/power-and-efficiency.md) before advising on any change.
+
+### Test it on the car before merging PR #2
+
+1. Laptop only: `pc/echo_scan.py DEMO --seconds 5`.
+2. Adapter in the plug under the dash, key ON: `pc/echo_scan.py auto --smog`.
+3. `pc/echo_scan.py auto --supported`, and write the list into [docs/echo/parameters.md](docs/echo/parameters.md).
+4. Log a drive with `pc/echo_scan.py auto`, then run `tools/echo_summarize.py` on it.
+5. Settle the `[confirm: ...]` notes listed at the end of each file in `docs/echo/`, using what the car reports.
+
+### Commands
+
 ```sh
 .venv/bin/python pc/echo_scan.py DEMO --seconds 5     # simulated Echo
 .venv/bin/python pc/echo_scan.py auto --smog          # would it pass a plug-in smog test?

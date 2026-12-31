@@ -1,6 +1,6 @@
 # xj-scanner
 
-Read the engine computer of a 1991–95 Jeep or a 2000 Toyota Echo from a laptop, and let an AI agent do the reading.
+Read the engine computer of a 1991–95 Jeep or a 2000 Toyota Echo (Echo support not yet tested on a car) from a laptop, and let an AI agent do the reading.
 
 **Toyota Echo (or another 1996+ OBD2 car):** plug a $15-30 ELM327 adapter (USB, Bluetooth or Wi-Fi) into the plug under the dash, then run `pc/echo_scan.py`. It checks whether the car would pass a plug-in smog test, reads codes, and logs live data for judging whether a repair or a performance change helped. See [docs/echo/](docs/echo/) and the section [2000 Toyota Echo](#2000-toyota-echo) below. The rest of this page up to that section is about the Jeep.
 
@@ -73,7 +73,7 @@ Say **"Help me hook this up to my Echo"** to the agent, or by hand:
 | [docs/echo/smog.md](docs/echo/smog.md) | What the plug-in smog test fails a car for, and how to get monitors ready |
 | [docs/echo/power-and-efficiency.md](docs/echo/power-and-efficiency.md) | Baseline, restore, then smog-legal changes one at a time, each judged by a log |
 
-Nothing in `docs/echo/` has been measured on a car yet. The `[confirm: ...]` notes mark what to check.
+**Status: not yet tested on a real Echo.** Everything here has only run against the simulator (`DEMO`), and nothing in `docs/echo/` has been measured on a car. The `[confirm: ...]` notes mark what to check. Wireless logging of every drive to a Grafana dashboard is planned in [issue #1](https://github.com/pablitoc/ty-scanner/issues/1).
 
 ## Credits and license
 
